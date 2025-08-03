@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>JanSahayak - Your Government Scheme Assistant</title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700|Raleway:300,400,700" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS with Tricolor Theme -->
+ 
+  <style>
+    :root {
+      --saffron: #FF9933;
+      --white: #FFFFFF;
+      --green: #138808;
+      --navy: #000080;
+      --primary-color: #2c5282;
+      --secondary-color: #FF9933;
+      --light-color: #f9f9f9;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #444;
+      background-color: #f8f9fa;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 700;
+    }
+    
+    /* Hero Section */
+    #hero {
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                  url('https://cdn.botpress.cloud/webchat/v2.4/shareable.html?configUrl=https://files.bpcontent.cloud/2025/04/26/10/20250426103507-GACXUES1.json') center center;
+      background-size: cover;
+      position: relative;
+      margin-bottom: 30px;
+    }
+    
+    /* Tricolor Banner */
+    .tricolor-banner {
+      height: 6px;
+      width: 100%;
+      display: flex;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    
+    .tricolor-saffron {
+      background-color: var(--saffron);
+      height: 100%;
+      width: 33.33%;
+    }
+    
+    .tricolor-white {
+      background-color: var(--white);
+      height: 100%;
+      width: 33.33%;
+      position: relative;
+    }
+    
+    .tricolor-white::after {
+      content: "";
+      background-image: url("https://th.bing.com/th/id/OIP.-C6A8IohVfEAIZ4uAtY3cAHaEo?rs=1&pid=ImgDetMain");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      width: 924px;
+      height: 924px;
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    .tricolor-green {
+      background-color: var(--green);
+      height: 100%;
+      width: 33.34%;
+    }
+    
+    .hero-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    
+    .hero-container h1 {
+      margin: 0;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 64px;
+      color: #fff;
+      font-family: 'Raleway', sans-serif;
+    }
+    
+    .hero-container h2 {
+      color: #fff;
+      margin: 20px 0 30px 0;
+      font-size: 24px;
+      font-weight: 400;
+    }
+    
+    .btn-get-started {
+      font-family: 'Open Sans', sans-serif;
+      text-transform: uppercase;
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: 1px;
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 50px;
+      transition: 0.5s;
+      margin: 10px;
+      color: #fff;
+      background: var(--saffron);
+      text-decoration: none;
+    }
+    
+    .btn-get-started:hover {
+      background: var(--green);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Section Styles */
+    section {
+      padding: 60px 0;
+      overflow: hidden;
+    }
+    
+    .section-title {
+      text-align: center;
+      padding-bottom: 40px;
+    }
+    
+    .section-title h2 {
+      font-size: 36px;
+      font-weight: 700;
+      position: relative;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      color: var(--primary-color);
+    }
+    
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--saffron);
+      bottom: 0;
+      left: calc(50% - 25px);
+    }
+    
+    .section-title p {
+      margin-bottom: 0;
+      color: #777;
+      font-size: 18px;
+    }
+    
+    /* Services Boxes */
+    .service-box {
+      padding: 30px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease-in-out;
+      text-align: center;
+      height: 100%;
+      margin-bottom: 30px;
+    }
+    
+    .service-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .service-icon {
+      margin-bottom: 20px;
+      font-size: 36px;
+      color: var(--green);
+    }
+    
+    .service-title {
+      font-weight: 700;
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: var(--navy);
+    }
+    
+    .service-description {
+      color: #777;
+      font-size: 15px;
+    }
+    
+    /* Features Boxes */
+    .feature-box {
+      text-align: center;
+      padding: 30px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease-in-out;
+      height: 100%;
+    }
+    
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      background-color: rgba(255, 153, 51, 0.1);
+    }
+    
+    .feature-box i {
+      font-size: 48px;
+      color: var(--saffron);
+      margin-bottom: 20px;
+    }
+    
+    .feature-box h3 {
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 15px;
+    }
+    
+    /* Contact Form */
+    .contact-form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-info-box {
+      padding: 20px;
+      border-radius: 10px;
+      background: var(--light-color);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .contact-info-box i {
+      font-size: 24px;
+      color: var(--primary-color);
+      margin-right: 15px;
+    }
+    
+    /* Voice Bot Styles */
+    .voice-bot-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    
+    .voice-bot-button {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron) 0%, var(--green) 100%);
+      color: white;
+      border: none;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      font-size: 24px;
+    }
+    
+    .voice-bot-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    }
+    
+    .voice-bot-popup {
+      position: absolute;
+      bottom: 80px;
+      right: 0;
+      width: 350px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      display: none;
+    }
+    
+    .voice-bot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 10px;
+    }
+    
+    .voice-bot-header h4 {
+      margin: 0;
+      color: var(--primary-color);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .voice-bot-header h4 i {
+      margin-right: 8px;
+      color: var(--saffron);
+    }
+    
+    .close-btn {
+      background: none;
+      border: none;
+      color: #777;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    
+    .close-btn:hover {
+      color: #333;
+    }
+    
+    .voice-bot-content {
+      max-height: 350px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+      padding: 10px 0;
+    }
+    
+    .voice-bot-controls {
+      display: flex;
+      justify-content: space-between;
+      border-top: 2px solid #f0f0f0;
+      padding-top: 15px;
+    }
+    
+    .language-select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      width: 60%;
+      background-color: #f9f9f9;
+      color: #333;
+      font-size: 14px;
+    }
+    
+    .voice-record-btn {
+      padding: 10px 15px;
+      background: linear-gradient(135deg, var(--saffron) 0%, var(--green) 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    
+    .voice-record-btn i {
+      margin-right: 5px;
+    }
+    
+    .voice-record-btn:hover {
+      background: linear-gradient(135deg, var(--green) 0%, var(--saffron) 100%);
+      transform: translateY(-2px);
+    }
+    
+    .message {
+      padding: 12px 15px;
+      border-radius: 18px;
+      margin-bottom: 12px;
+      max-width: 85%;
+      line-height: 1.4;
+      position: relative;
+      font-size: 14px;
+    }
+    
+    .user-message {
+      background-color: #e3f2fd;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+      color: #0d47a1;
+    }
+    
+    .bot-message {
+      background-color: #f1f1f1;
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+      color: #333;
+    }
+    
+    .listening-indicator {
+      color: var(--saffron);
+      font-weight: bold;
+      text-align: center;
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 8px;
+      background-color: rgba(255, 153, 51, 0.1);
+      display: none;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { opacity: 0.7; }
+    }
+    
+    .listening-indicator i {
+      margin-left: 5px;
+      animation: blink 1s infinite;
+    }
+    
+    @keyframes blink {
+      0% { opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 40px 0;
+      text-align: center;
+    }
+    
+    .footer-links {
+      margin-bottom: 30px;
+    }
+    
+    .footer-links a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: var(--saffron);
+    }
+    
+    .footer-social {
+      margin-bottom: 20px;
+    }
+    
+    .footer-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      margin: 0 5px;
+      transition: all 0.3s;
+    }
+    
+    .footer-social a:hover {
+      background-color: var(--saffron);
+      transform: translateY(-3px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 991px) {
+      .hero-container h1 {
+        font-size: 36px;
+        line-height: 42px;
+      }
+
+      .hero-container h2 {
+        font-size: 20px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .voice-bot-popup {
+        width: 300px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .voice-bot-popup {
+        width: 280px;
+        right: -10px;
+      }
+    }
+  </style> 
+</head>
+
+<body>
+  <!-- Tricolor Banner -->
+  <div class="tricolor-banner">
+    <div class="tricolor-saffron"></div>
+    <div class="tricolor-white"></div>
+    <div class="tricolor-green"></div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-container">
+      <h1>Welcome to JanSahayak</h1>
+      <h2>Your AI Assistant for Government Schemes</h2>
+      <a href="#services" class="btn-get-started">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Explore how JanSahayak can help you access government schemes with ease</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="service-box">
+            <div class="service-icon">
+              <i class="fas fa-bullhorn"></i>
+            </div>
+            <div class="service-title">Latest Schemes</div>
+            <div class="service-description">
+              Get real-time information about new and updated government schemes tailored to your needs and eligibility.
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <a 
+            href="https://cdn.botpress.cloud/webchat/v2.4/shareable.html?configUrl=https://files.bpcontent.cloud/2025/04/26/10/20250426103507-GACXUES1.json" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            style="text-decoration: none; color: inherit;"
+          >
+            <div class="service-box">
+              <div class="service-icon">
+                <i class="fas fa-language"></i>
+              </div>
+              <div class="service-title">Multilingual Support</div>
+              <div class="service-description">
+                Our intelligent chatbot can interact in English, Hindi, Tamil, Telugu, and Bengali for better accessibility.
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="service-box">
+            <div class="service-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div class="service-title">24/7 Support</div>
+            <div class="service-description">
+              Get assistance anytime with our AI-powered chatbot and voice assistant technologies.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about" style="background-color: #f9f9f9;">
+    <div class="container">
+      <div class="section-title">
+        <h2>About JanSahayak</h2>
+        <p>Bridging the gap between citizens and government welfare schemes</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="about-content">
+            <h3>Our Mission</h3>
+            <p>
+              JanSahayak aims to make government schemes more accessible to everyone through innovative technology and AI-powered solutions. We believe that every citizen should have easy access to information about welfare schemes they are eligible for.
+            </p>
+            <p>
+              Our platform integrates advanced voice technology, natural language processing, and a comprehensive database of government schemes to provide accurate and timely information to citizens in their preferred language.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="about-stats">
+            <div class="row">
+              <div class="col-6 mb-4">
+                <div class="stat-box p-4 text-center bg-white rounded shadow-sm">
+                  <i class="fas fa-file-alt mb-3" style="font-size: 32px; color: var(--saffron);"></i>
+                  <h3 style="color: var(--navy);">500+</h3>
+                  <p>Government Schemes</p>
+                </div>
+              </div>
+              <div class="col-6 mb-4">
+                <div class="stat-box p-4 text-center bg-white rounded shadow-sm">
+                  <i class="fas fa-users mb-3" style="font-size: 32px; color: var(--green);"></i>
+                  <h3 style="color: var(--navy);">100,000+</h3>
+                  <p>Happy Users</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-box p-4 text-center bg-white rounded shadow-sm">
+                  <i class="fas fa-language mb-3" style="font-size: 32px; color: var(--navy);"></i>
+                  <h3 style="color: var(--navy);">5</h3>
+                  <p>Languages Supported</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-box p-4 text-center bg-white rounded shadow-sm">
+                  <i class="fas fa-map-marker-alt mb-3" style="font-size: 32px; color: var(--saffron);"></i>
+                  <h3 style="color: var(--navy);">28+</h3>
+                  <p>States & UTs Covered</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Features</h2>
+        <p>Discover the capabilities of JanSahayak that make it a trusted companion for citizens</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-box">
+            <i class="fas fa-microphone"></i>
+            <h3>Voice Assistant</h3>
+            <p>Ask about government schemes using your voice in multiple languages and receive instant voice responses.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-box">
+            <i class="fas fa-file-pdf"></i>
+            <h3>Scheme Database</h3>
+            <p>Comprehensive collection of all central and state government schemes and initiatives updated regularly.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-box">
+            <i class="fas fa-globe"></i>
+            <h3>Regional Language Support</h3>
+            <p>Get information in English, Hindi, Tamil, Telugu, and Bengali to serve diverse linguistic communities.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-box">
+            <i class="fas fa-search"></i>
+            <h3>Smart Search</h3>
+            <p>Our intelligent search algorithm finds the most relevant schemes based on your queries and needs.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-box">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Mobile Friendly</h3>
+            <p>Access JanSahayak anytime, anywhere from your mobile device for on-the-go assistance.</p>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="feature-box">
+            <i class="fas fa-user-check"></i>
+            <h3>Eligibility Check</h3>
+            <p>Quickly determine which government schemes you're eligible for based on your profile.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact" style="background-color: #f9f9f9;">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Reach out for support or suggestions</p>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="contact-info">
+            <div class="contact-info-box">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <h4>Location:</h4>
+                <p> Hyderabad, India</p>
+              </div>
+            </div>
+            
+            <div class="contact-info-box">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <h4>Email:</h4>
+                <p>support@jansahayak.gov.in</p>
+              </div>
+            </div>
+            
+            <div class="contact-info-box">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <h4>Call:</h4>
+                <p>+91 9014035385,9345306732</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6">
+          <div class="contact-form">
+            <form>
+              <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                  <input type="text" class="form-control" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                  <input type="email" class="form-control" placeholder="Your Email" required>
+                </div>
+              </div>
+              <div class="form-group mb-3">
+                <input type="text" class="form-control" placeholder="Subject" required>
+              </div>
+              <div class="form-group mb-3">
+                <textarea class="form-control" rows="5" placeholder="Message" required></textarea>
+              </div>
+              <div class="text-center">
+                <button type="submit" class="btn btn-primary" style="background-color: var(--saffron); border-color: var(--saffron);">Send Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+      </div>
+      
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      
+      <div class="footer-copy">
+        <p>&copy; 2025 JanSahayak. All Rights Reserved.</p>
+        <p style="font-size: 12px; margin-top: 5px;">An initiative by the Government of India</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Voice Bot Component -->
+  <div class="voice-bot-container">
+    <button class="voice-bot-button" id="voice-bot-toggle">
+      <i class="fas fa-microphone"></i>
+    </button>
+    
+    <div class="voice-bot-popup" id="voice-bot-popup">
+      <div class="voice-bot-header">
+        <h4><i class="fas fa-robot"></i> JanSahayak Assistant</h4>
+        <button class="close-btn" id="close-voice-bot">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="voice-bot-content" id="voice-bot-content">
+        <div class="message bot-message">
+          Hello! I'm your JanSahayak voice assistant. Ask me about any government scheme in your preferred language.
+        </div>
+        <div class="message bot-message">
+          मैं आपका जनसहायक आवाज सहायक हूँ। किसी भी सरकारी योजना के बारे में मुझसे पूछें।
+        </div>
+      </div>
+      
+      <div class="listening-indicator" id="listening-indicator">
+        Listening... <i class="fas fa-volume-up"></i>
+      </div>
+      
+      <div class="voice-bot-controls">
+        <select class="language-select" id="language-select">
+          <option value="en">English</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+        </select>
+        
+        <button class="voice-record-btn" id="voice-record-btn">
+          <i class="fas fa-microphone"></i> Speak
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Voice Bot Implementation Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Elements
+      const voiceBotToggle = document.getElementById('voice-bot-toggle');
+      const voiceBotPopup = document.getElementById('voice-bot-popup');
+      const closeVoiceBot = document.getElementById('close-voice-bot');
+      const voiceRecordBtn = document.getElementById('voice-record-btn');
+      const languageSelect = document.getElementById('language-select');
+      const voiceBotContent = document.getElementById('voice-bot-content');
+      const listeningIndicator = document.getElementById('listening-indicator');
+      
+      // Toggle voice bot popup
+      voiceBotToggle.addEventListener('click', function() {
+        if (voiceBotPopup.style.display === 'block') {
+          voiceBotPopup.style.display = 'none';
+        } else {
+          voiceBotPopup.style.display = 'block';
+        }
+      });
+      
+      // Close voice bot popup
+      closeVoiceBot.addEventListener('click', function() {
+        voiceBotPopup.style.display = 'none';
+      });
+      
+      // Language-specific UI updates
+      languageSelect.addEventListener('change', function() {
+        updateButtonText();
+        addLanguageWelcomeMessage();
+      });
+      
+      // Update button text based on selected language
+      function updateButtonText() {
+        const lang = languageSelect.value;
+        const buttonTexts = {
+          'en': '<i class="fas fa-microphone"></i> Speak',
+          'hi': '<i class="fas fa-microphone"></i> बोलें',
+          'ta': '<i class="fas fa-microphone"></i> பேசுங்கள்',
+          'te': '<i class="fas fa-microphone"></i> మాట్లాడండి',
+          'bn': '<i class="fas fa-microphone"></i> কথা বলুন'
+        };
+        
+        const listeningTexts = {
+          'en': 'Listening... <i class="fas fa-volume-up"></i>',
+          'hi': 'सुन रहा हूँ... <i class="fas fa-volume-up"></i>',
+          'ta': 'கேட்கிறேன்... <i class="fas fa-volume-up"></i>',
+          'te': 'వింటున్నాను... <i class="fas fa-volume-up"></i>',
+          'bn': 'শুনছি... <i class="fas fa-volume-up"></i>'
+        };
+        
+        voiceRecordBtn.innerHTML = buttonTexts[lang] || buttonTexts['en'];
+        listeningIndicator.innerHTML = listeningTexts[lang] || listeningTexts['en'];
+      }
+      
+      // Add welcome message in selected language
+      function addLanguageWelcomeMessage() {
+        const lang = languageSelect.value;
+        let welcomeMsg = '';
+        
+        switch(lang) {
+          case 'hi':
+            welcomeMsg = "आपकी भाषा हिंदी पर सेट है। कृपया किसी भी सरकारी योजना के बारे में पूछें।";
+            break;
+          case 'ta':
+            welcomeMsg = "உங்கள் மொழி தமிழில் அமைக்கப்பட்டுள்ளது. எந்த அரசு திட்டத்தைப் பற்றியும் கேளுங்கள்.";
+            break;
+          case 'te':
+            welcomeMsg = "మీ భాష తెలుగులో సెట్ చేయబడింది. దయచేసి ఏదైనా ప్రభుత్వ పథకం గురించి అడగండి.";
+            break;
+          case 'bn':
+            welcomeMsg = "আপনার ভাষা বাংলায় সেট করা আছে। অনুগ্রহ করে যেকোনো সরকারি প্রকল্প সম্পর্কে জিজ্ঞাসা করুন।";
+            break;
+          default:
+            welcomeMsg = "Your language is set to English. Please ask about any government scheme.";
+        }
+        
+        addMessage(welcomeMsg, 'bot');
+      }
+      
+      // Voice Bot Core Functionality
+      let recognition;
+      let isListening = false;
+      
+      // Initialize Speech Recognition
+      function initSpeechRecognition() {
+        try {
+          window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+          recognition = new SpeechRecognition();
+          recognition.continuous = false;
+          recognition.interimResults = false;
+          
+          recognition.onstart = function() {
+            isListening = true;
+            listeningIndicator.style.display = 'block';
+            voiceRecordBtn.disabled = true;
+          };
+          
+          recognition.onend = function() {
+            isListening = false;
+            listeningIndicator.style.display = 'none';
+            voiceRecordBtn.disabled = false;
+          };
+          
+          recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            addMessage(transcript, 'user');
+            
+            // Process the user's query
+            processUserQuery(transcript);
+          };
+          
+          recognition.onerror = function(event) {
+            console.error('Speech recognition error:', event.error);
+            isListening = false;
+            listeningIndicator.style.display = 'none';
+            voiceRecordBtn.disabled = false;
+            
+            addMessage("Sorry, I couldn't understand that. Please try again.", 'bot');
+          };
+          
+          return true;
+        } catch(e) {
+          console.error('Speech recognition not supported:', e);
+          return false;
+        }
+      }
+      
+      // Process user query against scheme database
+      function processUserQuery(query) {
+        // Simulate backend processing with our scheme database
+        // In a real implementation, this would make an API call to your Python backend
+        
+        const selectedLanguage = languageSelect.value;
+        
+        // Simulated processing delay
+        setTimeout(() => {
+          let response;
+          
+          // Simple keyword matching for demonstration
+          const queryLower = query.toLowerCase();
+          
+          if (queryLower.includes('kisan') || queryLower.includes('farmer') || 
+              queryLower.includes('किसान') || queryLower.includes('விவசாயி') || 
+              queryLower.includes('రైతు') || queryLower.includes('কৃষক')) {
+            
+            // Generate response based on selected language
+            switch(selectedLanguage) {
+              case 'hi':
+                response = "प्रधानमंत्री किसान सम्मान निधि योजना (पीएम-किसान) एक केंद्रीय क्षेत्र की योजना है जिसमें भारत सरकार द्वारा 100% वित्तपोषण किया जाता है। इस योजना के तहत, सभी भूमिधारक किसान परिवारों को प्रति वर्ष ₹6000 की वित्तीय सहायता प्रदान की जाती है, जो ₹2000 की तीन समान किस्तों में दी जाती है।";
+                break;
+              case 'ta':
+                response = "பிரதம மந்திரி கிசான் சம்மான் நிதி திட்டம் (PM-KISAN) என்பது இந்திய அரசாங்கத்தால் 100% நிதியளிக்கப்பட்ட ஒரு மத்திய துறை திட்டமாகும். இந்த திட்டத்தின் கீழ், அனைத்து நிலவுடைமையாளர் விவசாயக் குடும்பங்களுக்கும் ஆண்டுக்கு ₹6000 நிதி உதவி வழங்கப்படுகிறது, இது ₹2000 மூன்று சம தவணைகளாக வழங்கப்படுகிறது.";
+                break;
+              case 'te':
+                response = "ప్రధాన మంత్రి కిసాన్ సమ్మాన్ నిధి పథకం (పిఎం-కిసాన్) అనేది భారత ప్రభుత్వం ద్వారా 100% నిధులు సమకూర్చబడిన కేంద్ర రంగ పథకం. ఈ పథకం కింద, అన్ని భూ యజమాని రైతు కుటుంబాలకు సంవత్సరానికి ₹6000 ఆర్థిక సహాయం అందించబడుతుంది, ఇది ₹2000 మూడు సమాన వాయిదాలుగా ఇవ్వబడుతుంది.";
+                break;
+              case 'bn':
+                response = "প্রধানমন্ত্রী কিষাণ সম্মান নিধি প্রকল্প (পিএম-কিষাণ) হল একটি কেন্দ্রীয় খাত প্রকল্প যা ভারত সরকার দ্বারা 100% অর্থায়ন করা হয়। এই প্রকল্পের অধীনে, সমস্ত ভূমি মালিক কৃষক পরিবারকে বছরে ₹6000 আর্থিক সহায়তা প্রদান করা হয়, যা ₹2000 তিনটি সমান কিস্তিতে দেওয়া হয়।";
+                break;
+              default:
+                response = "The Pradhan Mantri Kisan Samman Nidhi Scheme (PM-KISAN) is a Central Sector scheme with 100% funding from Government of India. Under the scheme, financial benefit of Rs.6000/- per year is provided to all landholding farmer families across the country in three equal installments of Rs.2000/- each every four months.";
+            }
+            
+          } else if (queryLower.includes('aadhar') || queryLower.includes('aadhaar') || 
+                    queryLower.includes('आधार') || queryLower.includes('ஆதார்') || 
+                    queryLower.includes('ఆధార్') || queryLower.includes('আধার')) {
+            
+            switch(selectedLanguage) {
+              case 'hi':
+                response = "आधार एक 12 अंकों की पहचान संख्या है जो भारत के निवासियों को भारतीय विशिष्ट पहचान प्राधिकरण (UIDAI) द्वारा जारी की जाती है। यह व्यक्ति की बायोमेट्रिक और जनसांख्यिकीय जानकारी को कैप्चर करता है। आधार कार्ड सरकारी योजनाओं और सब्सिडी का लाभ उठाने के लिए आवश्यक है।";
+                break;
+              case 'ta':
+                response = "ஆதார் என்பது 12 இலக்க அடையாள எண் ஆகும், இது இந்திய தனித்துவ அடையாள ஆணையத்தால் (UIDAI) இந்தியாவில் வசிப்பவர்களுக்கு வழங்கப்படுகிறது. இது தனிநபரின் பயோமெட்ரிக் மற்றும் மக்கள்தொகை தகவல்களைப் பிடிக்கிறது. அரசு திட்டங்கள் மற்றும் மானியங்களை அணுகுவதற்கு ஆதார் அட்டை அவசியம்.";
+                break;
+              case 'te':
+                response = "ఆధార్ అనేది భారతీయ ప్రత్యేక గుర్తింపు ప్రాధికారం (UIDAI) ద్వారా భారతదేశంలో నివసించే వారికి జారీ చేయబడిన 12-అంకెల గుర్తింపు సంఖ్య. ఇది వ్యక్తి యొక్క బయోమెట్రిక్ మరియు జనాభా సమాచారాన్ని సేకరిస్తుంది. ప్రభుత్వ పథకాలు మరియు సబ్సిడీలను పొందడానికి ఆధార్ కార్డ్ అవసరం.";
+                break;
+              case 'bn':
+                response = "আধার হল একটি 12-সংখ্যার পরিচয় নম্বর যা ভারতীয় অনন্য পরিচয় কর্তৃপক্ষ (UIDAI) দ্বারা ভারতে বসবাসকারীদের জন্য জারি করা হয়। এটি ব্যক্তির বায়োমেট্রিক এবং জনসংখ্যাগত তথ্য ক্যাপচার করে। সরকারি প্রকল্প এবং ভর্তুকিগুলি অ্যাক্সেস করার জন্য আধার কার্ড প্রয়োজন।";
+                break;
+              default:
+                response = "Aadhaar is a 12-digit identification number issued to residents of India by the Unique Identification Authority of India (UIDAI). It captures an individual's biometric and demographic information. Aadhaar card is necessary for accessing government schemes and subsidies.";
+            }
+            
+          } else if (queryLower.includes('ujjwala') || queryLower.includes('gas') || 
+                    queryLower.includes('उज्ज्वला') || queryLower.includes('உஜ்வாலா') || 
+                    queryLower.includes('ఉజ్వల') || queryLower.includes('উজ্জ্বলা')) {
+            
+            switch(selectedLanguage) {
+              case 'hi':
+                response = "प्रधानमंत्री उज्ज्वला योजना (PMUY) एक कल्याणकारी कार्यक्रम है जिसका उद्देश्य गरीबी रेखा से नीचे (बीपीएल) के परिवारों की महिलाओं को एलपीजी कनेक्शन प्रदान करना है। इसका उद्देश्य स्वच्छ खाना पकाने के ईंधन तक पहुंच प्रदान करके ग्रामीण क्षेत्रों में महिलाओं के स्वास्थ्य की रक्षा करना है।";
+                break;
+              case 'ta':
+                response = "பிரதான் மந்திரி உஜ்வாலா திட்டம் (PMUY) என்பது வறுமைக் கோட்டிற்குக் கீழ் (BPL) உள்ள குடும்பங்களைச் சேர்ந்த பெண்களுக்கு LPG இணைப்புகளை வழங்குவதை நோக்கமாகக் கொண்ட ஒரு நல திட்டமாகும். இது கிராமப்புறங்களில் உள்ள பெண்களின் ஆரோக்கியத்தை சுத்தமான சமையல் எரிபொருளை அணுகுவதன் மூலம் பாதுகாப்பதை நோக்கமாகக் கொண்டுள்ளது.";
+                break;
+              case 'te':
+                response = "ప్రధాన మంత్రి ఉజ్వల యోజన (PMUY) అనేది దారిద్ర్య రేఖకు దిగువన (BPL) ఉన్న కుటుంబాలకు చెందిన మహిళలకు LPG కనెక్షన్లను అందించడం లక్ష్యంగా పెట్టుకున్న సంక్షేమ పథకం. దీని లక్ష్యం క్లీన్ కుకింగ్ ఫ్యూయల్‌కు ప్రాప్యతను అందించడం ద్వారా గ్రామీణ ప్రాంతాల్లోని మహిళల ఆరోగ్యాన్ని కాపాడడం.";
+                break;
+              case 'bn':
+                response = "প্রধানমন্ত্রী উজ্জ্বলা যোজনা (PMUY) হল একটি কল্যাণমূলক প্রকল্প যার লক্ষ্য দারিদ্র্যসীমার নিচে (BPL) থাকা পরিবারের মহিলাদের এলপিজি সংযোগ প্রদান করা। এর লক্ষ্য পরিষ্কার রান্নার জ্বালানি অ্যাক্সেস প্রদান করে গ্রামীণ এলাকার মহিলাদের স্বাস্থ্য রক্ষা করা।";
+                break;
+              default:
+                response = "Pradhan Mantri Ujjwala Yojana (PMUY) is a welfare scheme aimed at providing LPG connections to women from Below Poverty Line (BPL) households. It aims to safeguard the health of women in rural areas by providing access to clean cooking fuel.";
+            }
+            
+          } else {
+            // Default response if no keyword match
+            switch(selectedLanguage) {
+              case 'hi':
+                response = "मुझे आपका प्रश्न समझ में नहीं आया। कृपया किसी विशिष्ट सरकारी योजना के बारे में पूछें, जैसे 'प्रधानमंत्री किसान योजना', 'आयुष्मान भारत', 'उज्ज्वला योजना' या 'आवास योजना'।";
+                break;
+              case 'ta':
+                response = "உங்கள் கேள்வியை எனக்குப் புரிந்து கொள்ள முடியவில்லை. தயவுசெய்து, 'பிரதான் மந்திரி கிசான் திட்டம்', 'ஆயுஷ்மான் பாரத்', 'உஜ்வாலா திட்டம்' அல்லது 'வீட்டுவசதி திட்டம்' போன்ற குறிப்பிட்ட அரசு திட்டத்தைப் பற்றிக் கேளுங்கள்.";
+                break;
+              case 'te':
+                response = "మీ ప్రశ్న నాకు అర్థం కాలేదు. దయచేసి 'ప్రధాన మంత్రి కిసాన్ పథకం', 'ఆయుష్మాన్ భారత్', 'ఉజ్వల పథకం' లేదా 'గృహ నిర్మాణ పథకం' వంటి నిర్దిష్ట ప్రభుత్వ పథకం గురించి అడగండి.";
+                break;
+              case 'bn':
+                response = "আমি আপনার প্রশ্ন বুঝতে পারিনি। অনুগ্রহ করে কোনো নির্দিষ্ট সরকারি প্রকল্প সম্পর্কে জিজ্ঞাসা করুন, যেমন 'প্রধানমন্ত্রী কিষাণ প্রকল্প', 'আয়ুষ্মান ভারত', 'উজ্জ্বলা প্রকল্প' বা 'আবাসন প্রকল্প'।";
+                break;
+              default:
+                response = "I didn't understand your query. Please ask about a specific government scheme, such as 'PM Kisan Scheme', 'Ayushman Bharat', 'Ujjwala Scheme', or 'Housing Scheme'.";
+            }
+          }
+          
+          // Add bot response to chat
+          addMessage(response, 'bot');
+          
+          // Generate speech from text
+          speakResponse(response, selectedLanguage);
+        }, 1500);
+      }
+      
+      // Speech synthesis function
+      function speakResponse(text, lang) {
+        if ('speechSynthesis' in window) {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = lang;
+          
+          // Adjust voice settings
+          utterance.rate = 0.9; // slightly slower speed
+          utterance.pitch = 1;
+          
+          // Get the appropriate voice if available
+          const voices = window.speechSynthesis.getVoices();
+          const langVoices = voices.filter(voice => voice.lang.startsWith(lang));
+          
+          if (langVoices.length > 0) {
+            utterance.voice = langVoices[0];
+          }
+          
+          window.speechSynthesis.speak(utterance);
+        }
+      }
+      
+      // Add message to chat
+      function addMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message');
+        messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+        messageDiv.textContent = text;
+        voiceBotContent.appendChild(messageDiv);
+        
+        // Scroll to bottom
+        voiceBotContent.scrollTop = voiceBotContent.scrollHeight;
+      }
+      
+      // Voice record button event listener
+      voiceRecordBtn.addEventListener('click', function() {
+        if (!recognition) {
+          const supported = initSpeechRecognition();
+          if (!supported) {
+            addMessage("Sorry, speech recognition is not supported in your browser. Please try Chrome, Edge, or Safari.", 'bot');
+            return;
+          }
+        }
+        
+        if (!isListening) {
+          // Set language
+          recognition.lang = languageSelect.value;
+          
+          // Start recognition
+          recognition.start();
+        }
+      });
+      
+      // Initialize with web speech API if available
+      initSpeechRecognition();
+      
+      // Add server connection for Python backend
+      function connectToBackend() {
+        // This would be implemented to connect to your Python backend
+        // For now, we're using the frontend simulation
+        console.log('Voice bot ready to connect to Python backend');
+      }
+      
+      // Initialize the voice bot
+      updateButtonText();
+      connectToBackend();
+    });
+  </script>
+</body>
+</html>
